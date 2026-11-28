@@ -29,10 +29,10 @@
     --surface: #ffffff;
     --surface-2: #f3f4f6;
     --text: #000000;
-    --muted: #71717a;
+    --muted: #63636b;
     --line: #e5e7eb;
-    --brand: #258ec2;
-    --brand-dark: #1c6e99;
+    --brand: #1D74A3;
+    --brand-dark: #185F85;
     --brand-ink: #ffffff;
     --brand-soft: #eff6ff;
     --done: #10b981;
@@ -101,7 +101,7 @@
   .side-link:hover { background: var(--surface-2); }
   .side-link.current { background: var(--brand-soft); color: var(--brand); }
   .side-progress { padding: 8px 12px 14px; font-size: 14px; color: var(--muted); }
-  .side-version { padding: 14px 12px 0; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); }
+  .side-version { padding: 14px 12px 0; font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); }
   .app-settings { width: 100%; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: transparent; cursor: pointer; font-weight: 500; text-align: start; }
   .home-settings { margin: 12px 4px 0; }
   .bar { display: block; height: 8px; border-radius: 99px; background: var(--surface-2); overflow: hidden; margin-top: 6px; }
@@ -113,9 +113,9 @@
   }
   .group-head:hover { background: var(--surface-2); }
   .group-titles { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.25; }
-  .g-kicker { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .g-kicker { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
   .g-title { font-weight: 650; }
-  .g-count { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .g-count { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
   .g-count.all { color: var(--done-ink); font-weight: 700; }
   .chev { transition: transform .2s ease; color: var(--muted); }
   .group-head[aria-expanded="true"] .chev { transform: rotate(90deg); }
@@ -134,7 +134,7 @@
   .it.current .status { border-color: var(--brand); }
   .it.done .status { background: var(--done); border-color: var(--done); color: #fff; }
   .it-title { flex: 1; min-width: 0; }
-  .it-kind { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 4px; flex: none; }
+  .it-kind { font-size: 14px; color: var(--muted); display: flex; align-items: center; gap: 4px; flex: none; }
   .it-kind svg.i { width: 16px; height: 16px; }
   .it.current .it-kind { color: inherit; }
 
@@ -157,7 +157,7 @@
   .pg-btn.next:hover:not(:disabled) { background: var(--brand-dark); border-color: var(--brand-dark); }
   .pg-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; }
   .pg-label { font-weight: 600; }
-  .pg-sub { font-size: 13px; opacity: .8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pg-sub { font-size: 14px; opacity: .8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .pg-pos { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
   /* ---------- Item view ---------- */
@@ -167,7 +167,7 @@
   }
   .item-head { display: flex; align-items: flex-start; gap: 12px; flex-wrap: wrap; flex: none; }
   .item-titles { flex: 1; min-width: 200px; }
-  .crumb { font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; display: flex; align-items: center; gap: 6px; }
+  .crumb { font-size: 14px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; display: flex; align-items: center; gap: 6px; }
   .crumb svg.i { width: 16px; height: 16px; }
   .item h1 { font-size: 1.5rem; font-weight: 700; line-height: 1.25; margin: 2px 0 0; outline: none; }
   .head-actions { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -208,7 +208,7 @@
     background: linear-gradient(var(--brand-soft), var(--surface)); border: 1px solid var(--line); border-radius: 16px; padding: 32px; box-shadow: var(--shadow);
     display: flex; flex-direction: column; gap: 14px;
   }
-  .hero .kicker { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--brand); }
+  .hero .kicker { font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--brand); }
   .hero h1 { margin: 0; font-size: clamp(1.9rem, 5vw, 3rem); font-weight: 700; line-height: 1.15; letter-spacing: -.01em; outline: none; }
   .hero p { margin: 0; color: var(--muted); font-size: 1.125rem; max-width: 60ch; }
   .hero-progress { max-width: 420px; font-size: 14px; color: var(--muted); }
@@ -224,10 +224,10 @@
   .card:hover { border-color: var(--brand); }
   .card .g-title { font-size: 1.1rem; }
   .card-meta { display: block; font-size: 14px; color: var(--muted); margin-top: auto; }
-  .tag { align-self: flex-start; font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 99px; background: var(--surface-2); color: var(--muted); }
+  .tag { align-self: flex-start; font-size: 14px; font-weight: 700; padding: 2px 10px; border-radius: 99px; background: var(--surface-2); color: var(--muted); }
   .tag.done { background: var(--done-soft); color: var(--done-ink); }
   .tag.progress { background: var(--brand-soft); color: var(--brand); }
-  .home-version { margin: 28px 4px 0; font-size: 13px; color: var(--muted); }
+  .home-version { margin: 28px 4px 0; font-size: 14px; color: var(--muted); }
 
   /* Letter spacing and capitals are for Latin script; they break Arabic joining. */
   :lang(ar) .g-kicker, :lang(ar) .crumb, :lang(ar) .hero .kicker,
@@ -359,7 +359,7 @@
   </div>
 </div>
 
-<div class="np" id="np" role="dialog" aria-label="NeuroPocket">
+<div class="np" id="np" aria-label="NeuroPocket">
   <div class="np-bar">
     <button class="chip-btn" id="npClose" type="button">
       <svg class="i flip" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span data-text="backToCourse"></span>
@@ -551,7 +551,7 @@
     var html = '';
     html += '<a class="side-link' + (current ? '' : ' current') + '" href="#/">' + icon('home') + esc(t('courseHome')) + '</a>';
     html += '<div class="side-progress">' + esc(t('yourProgress', { done: n, total: total })) +
-      '<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + total + '" aria-valuenow="' + n + '"><span style="width:' + (100 * n / total) + '%"></span></div></div>';
+      '<div class="bar" role="progressbar" aria-label="' + esc(t('yourProgress', { done: n, total: total })) + '" aria-valuemin="0" aria-valuemax="' + total + '" aria-valuenow="' + n + '"><span style="width:' + (100 * n / total) + '%"></span></div></div>';
     SECTIONS.forEach(function (section) {
       var sd = countDone(section.items), open = !!expanded[section.id];
       html += '<div class="group">' +
@@ -585,12 +585,20 @@
   }
 
   // ---------- Mobile drawer ----------
+  // While the menu is open on a phone, the page behind it can't be reached (inert), and
+  // focus moves into the menu; closing it puts focus back on the menu button.
+  var behindMenu = [document.querySelector('.topbar'), document.querySelector('.main')];
   function openMenu() {
     sidebar.classList.add('open'); scrim.classList.add('open'); menuBtn.setAttribute('aria-expanded', 'true');
+    behindMenu.forEach(function (el) { if (el) el.inert = true; });
     scrollCurrentIntoView();
+    document.getElementById('closeMenu').focus();
   }
   function closeMenu() {
+    var wasOpen = sidebar.classList.contains('open');
     sidebar.classList.remove('open'); scrim.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false');
+    behindMenu.forEach(function (el) { if (el) el.inert = false; });
+    if (wasOpen) menuBtn.focus();
   }
   menuBtn.addEventListener('click', openMenu);
   document.getElementById('closeMenu').addEventListener('click', closeMenu);
@@ -611,7 +619,7 @@
       '<h1 tabindex="-1">' + esc(COURSE.courseName) + '</h1>' +
       '<p>' + esc(n === total ? t('heroFinished') : t('heroText')) + '</p>' +
       '<div class="hero-progress">' + esc(t('activitiesDone', { done: n, total: total })) +
-      '<div class="bar"><span style="width:' + (100 * n / total) + '%"></span></div></div>' +
+      '<div class="bar" aria-hidden="true"><span style="width:' + (100 * n / total) + '%"></span></div></div>' +
       '<div class="hero-actions">' +
       (primary
         ? '<a class="btn" href="#/' + esc(primary.id) + '">' + icon('play') + '<span>' +
@@ -628,7 +636,7 @@
       html += '<a class="card" href="#/' + esc(firstOpenItem(section.items).id) + '">' + tag +
         '<span class="g-kicker">' + esc(section.kicker) + '</span><span class="g-title">' + esc(section.title) + '</span>' +
         '<span class="card-meta">' + esc(t('sectionDone', { done: sd, total: len })) +
-        '<span class="bar"><span style="width:' + (100 * sd / len) + '%"></span></span></span></a>';
+        '<span class="bar" aria-hidden="true"><span style="width:' + (100 * sd / len) + '%"></span></span></span></a>';
     });
     html += '</div><p class="home-version">' + esc(COURSE.courseName) + ' · ' + esc(t('version', { version: COURSE.version })) + '</p>' +
       appSettingsLink('chip-btn home-settings') + '</div>';
@@ -817,6 +825,12 @@
     np.classList.toggle('inline', mode === 'inline');
     np.classList.toggle('overlay', mode === 'overlay');
     document.getElementById('npBtn').setAttribute('aria-pressed', String(mode === 'overlay'));
+    // Full-window NeuroPocket is a dialog over the course: the course behind it is inert.
+    // Shown inside a lesson, it's part of the page.
+    if (mode === 'overlay') { np.setAttribute('role', 'dialog'); np.setAttribute('aria-modal', 'true'); }
+    else { np.removeAttribute('role'); np.removeAttribute('aria-modal'); }
+    var app = document.querySelector('.app');
+    if (app) app.inert = mode === 'overlay';
     if (mode !== 'inline') np.style.top = np.style.left = np.style.width = np.style.height = '';
     placeNp();
   }
