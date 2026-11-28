@@ -341,7 +341,7 @@ DOWNLOAD_URL = "https://drive.usercontent.google.com/download?id={id}&export=dow
 def media_items(settings, package):
     """(sections, items, activities) for a package, read from Drive with check_course's
     lesson scan: sections is {section: Drive folder name}, items [(section, number,
-    video entry, caption entry)], activities [(section, number, Drive file name)] for
+    video entry, caption entry, descriptions entry or None)], activities [(section, number, Drive file name)] for
     the numbered non-video files (quizzes, worksheets, install steps), whose places
     in the lesson order the START HERE page keeps. Raises BuildError on any layout problem."""
     _parent, folder = package_folder(settings, package)
@@ -362,7 +362,10 @@ def media_items(settings, package):
             if not caps:
                 rep.error(package["id"], lesson.path, f"no caption for {videos[0].name!r}")
                 continue
-            items.append((section, num, videos[0], caps[0]))
+            descs = scan.get("descs", {}).get(num)
+            if descs and len(descs) > 1:
+                rep.error(package["id"], lesson.path, f"two descriptions files for video {num}")
+            items.append((section, num, videos[0], caps[0], descs[0] if descs else None))
     errors = [f"{path}: {msg}" for _v, level, path, msg in rep.items if level == "ERROR"]
     if errors:
         raise BuildError("; ".join(errors))
@@ -412,7 +415,8 @@ def cmd_download(settings, packages, out):
         old = {}
         if os.path.isfile(manifest_path):
             with open(manifest_path, encoding="utf-8") as f:
-                old = {r["id"]: r for item in json.load(f)["items"] for r in (item["video"], item["caption"])}
+                old = {r["id"]: r for item in json.load(f)["items"]
+                       for r in (item["video"], item["caption"], item.get("descriptions")) if r}
 
         sections, items, activities = media_items(settings, p)
         jobs = []  # (record, entry, path, check)
@@ -422,9 +426,12 @@ def cmd_download(settings, packages, out):
             "activities": [{"section": s, "number": n, "name": name} for s, n, name in activities],
             "items": [],
         }
-        for section, num, video, caption in items:
+        for section, num, video, caption, descs in items:
             item = {"section": section, "number": num, "title": video.name[:-4].strip()}
-            for kind, entry, check in (("video", video, is_mp4), ("caption", caption, is_vtt)):
+            kinds = [("video", video, is_mp4), ("caption", caption, is_vtt)]
+            if descs:
+                kinds.append(("descriptions", descs, is_vtt))
+            for kind, entry, check in kinds:
                 rel = f"{section}/{UNSAFE.sub('_', entry.name).strip()}"
                 item[kind] = {"id": entry.id, "file": rel}
                 jobs.append((item[kind], entry, os.path.join(pkg_dir, rel), check))
@@ -593,6 +600,10 @@ def cmd_assemble(settings, packages, out):
                         vtt = f.read()
                     item = {"id": item_id, "title": NUMBER_PREFIX.sub("", x["title"]), "type": "video",
                             "kind": "Video", "src": rel, "vtt": vtt}
+                    if x.get("descriptions"):
+                        # Picture descriptions, for the transcript only (never shown as captions).
+                        with open(os.path.join(media_dir, x["descriptions"]["file"]), encoding="utf-8-sig") as f:
+                            item["descriptions"] = f.read()
                     if re.search(r"Bearly a Dog", english_videos.get((n, num), ""), re.I):
                         item["action"] = "challenge"
                 else:

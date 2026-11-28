@@ -193,6 +193,8 @@
   .transcript summary { cursor: pointer; padding: 12px 16px; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
   .transcript-text { max-height: 40vh; overflow-y: auto; padding: 0 16px 12px; line-height: 1.6; max-width: 70ch; }
   .transcript-text p { margin: 0 0 12px; }
+  .transcript-text .transcript-desc { color: var(--muted); padding-left: 12px; border-left: 3px solid var(--line); }
+  [dir="rtl"] .transcript-text .transcript-desc { padding-left: 0; border-left: 0; padding-right: 12px; border-right: 3px solid var(--line); }
   .callout {
     flex: none; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 14px 16px; border-radius: 14px;
     background: var(--brand-soft); border: 1px solid var(--line);
@@ -685,28 +687,48 @@
   // A video's transcript under it, made from its captions: for learners who'd rather read,
   // read it big, read at their own pace or have it read aloud. Opened and closed with the
   // browser's own <details>, so it works with any keyboard or screen reader.
-  function transcriptText(vtt) {
-    var cues = String(vtt).replace(/\r/g, '').split(/\n\n+/);
-    var parts = [];
-    cues.forEach(function (block) {
-      var lines = block.split('\n').filter(function (l) {
-        return l && l !== 'WEBVTT' && !/-->/.test(l) && !/^\d+$/.test(l) && !/^(NOTE|STYLE)\b/.test(l);
+  // A video can also have picture descriptions (a second .vtt next to its caption, for
+  // what is shown but not said). They go into the transcript at their time, in italics,
+  // and never into the captions.
+  function vttCues(vtt, desc) {
+    var out = [];
+    String(vtt || '').replace(/\r/g, '').split(/\n\n+/).forEach(function (block, i) {
+      var lines = block.split('\n'), start = null, text = [];
+      lines.forEach(function (l) {
+        var m = /^\s*((?:\d+:)?\d+:\d+(?:[.,]\d+)?)\s*-->/.exec(l);
+        if (m) {
+          start = 0;
+          m[1].replace(',', '.').split(':').forEach(function (x) { start = start * 60 + parseFloat(x); });
+        } else if (start !== null && l) text.push(l);
       });
-      if (lines.length) parts.push(lines.join(' ').replace(/<[^>]*>/g, ''));
+      if (start !== null && text.length) {
+        out.push({ t: start, i: i, desc: desc, text: text.join(' ').replace(/<[^>]*>/g, '') });
+      }
     });
-    // Paragraphs of about five cues, each ending where a sentence ends.
-    var paras = [], cur = [];
-    parts.forEach(function (p) {
-      cur.push(p);
-      if (cur.length >= 5 && /[.!?।۔؟]["”']?$/.test(p)) { paras.push(cur.join(' ')); cur = []; }
+    return out;
+  }
+  function transcriptBlocks(vtt, descriptions) {
+    var cues = vttCues(vtt, false).concat(vttCues(descriptions, true));
+    // By time; a description at the same moment as a spoken line comes first.
+    cues.sort(function (a, b) { return a.t - b.t || (b.desc - a.desc) || a.i - b.i; });
+    // Spoken lines in paragraphs of about five cues, each ending where a sentence ends;
+    // a description ends the paragraph before it and stands on its own.
+    var blocks = [], cur = [];
+    function flush() { if (cur.length) { blocks.push({ text: cur.join(' ') }); cur = []; } }
+    cues.forEach(function (c) {
+      if (c.desc) { flush(); blocks.push({ text: c.text, desc: true }); return; }
+      cur.push(c.text);
+      if (cur.length >= 5 && /[.!?।۔؟]["”']?$/.test(c.text)) flush();
     });
-    if (cur.length) paras.push(cur.join(' '));
-    return paras;
+    flush();
+    return blocks;
   }
   function transcriptHTML(item) {
     if (item.type !== 'video' || !item.vtt) return '';
     return '<details class="transcript"><summary>' + esc(t('transcript')) + '</summary><div class="transcript-text">' +
-      transcriptText(item.vtt).map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</div></details>';
+      transcriptBlocks(item.vtt, item.descriptions).map(function (b) {
+        return b.desc ? '<p class="transcript-desc"><em>' + esc(b.text) + '</em></p>' : '<p>' + esc(b.text) + '</p>';
+      }).join('') + '</div></details>';
   }
 
   // The steps of the current lesson, under the content. On phones and tablets the sidebar
