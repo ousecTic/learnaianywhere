@@ -82,6 +82,15 @@ folder, and want people to get it.
   run `export` and then `python -I scripts/build_course.py links`, and commit `downloads.json`.
 - **Only some languages:** add `--package ur` (repeat for more) to `all`.
 - **Changed text in `translations/`:** run `python -I scripts/check_translations.py` first.
+- **Picture descriptions in captions** (what a video shows but doesn't say, for blind learners):
+  add them to the video's own caption file as a line in square brackets, for example
+  `[Picture 1: black square, middle row, right]`. Captions stay one `.vtt` per video. The
+  transcript shows such lines on their own, in italics. Lesson 3, video 5 (The Human Learning
+  Algorithm) has nine of them, and its game section (0:32 to 1:38) puts the captions at the top
+  (`line:0` after the times) so they don't cover the pictures. **A new caption export from the
+  dubbing tool for that video loses them: add them back.**
+- **New captions from the dubbing tool:** the course reads `.vtt` only. Convert an `.srt` first
+  (add a `WEBVTT` line at the top and use `.` instead of `,` in the times).
 
 ## What you need on the computer
 
