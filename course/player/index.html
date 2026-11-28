@@ -262,14 +262,17 @@
   .steps { display: none; }
 
   /* ---------- Browsers without flex gap (Android 9's WebView and older) ---------- */
-  .no-flex-gap .topbar > * + *, .no-flex-gap .side-link > * + *, .no-flex-gap .group-head > * + *,
-  .no-flex-gap .it > * + *, .no-flex-gap .pg-btn > * + *, .no-flex-gap .btn > * + *,
-  .no-flex-gap .np-btn > * + *, .no-flex-gap .np-bar > * + *, .no-flex-gap .side-head > * + * { margin-left: 8px; }
-  .no-flex-gap .crumb > * + *, .no-flex-gap .chip-btn > * + *, .no-flex-gap .it-kind > * + * { margin-left: 5px; }
-  [dir="rtl"].no-flex-gap .topbar > * + *, [dir="rtl"].no-flex-gap .side-link > * + *, [dir="rtl"].no-flex-gap .group-head > * + *,
-  [dir="rtl"].no-flex-gap .it > * + *, [dir="rtl"].no-flex-gap .pg-btn > * + *, [dir="rtl"].no-flex-gap .btn > * + *,
-  [dir="rtl"].no-flex-gap .np-btn > * + *, [dir="rtl"].no-flex-gap .np-bar > * + *, [dir="rtl"].no-flex-gap .side-head > * + *,
-  [dir="rtl"].no-flex-gap .crumb > * + *, [dir="rtl"].no-flex-gap .chip-btn > * + *, [dir="rtl"].no-flex-gap .it-kind > * + * { margin-left: 0; margin-right: 8px; }
+  .no-flex-gap .topbar > * + *, .no-flex-gap .group-head > * + *, .no-flex-gap .it > * + *,
+  .no-flex-gap .np-bar > * + *, .no-flex-gap .side-head > * + * { margin-left: 8px; }
+  [dir="rtl"].no-flex-gap .topbar > * + *, [dir="rtl"].no-flex-gap .group-head > * + *, [dir="rtl"].no-flex-gap .it > * + *,
+  [dir="rtl"].no-flex-gap .np-bar > * + *, [dir="rtl"].no-flex-gap .side-head > * + * { margin-left: 0; margin-right: 8px; }
+  /* Icon-and-label boxes: the label is often plain text, which "> * + *" can't reach. */
+  .no-flex-gap .side-link > :first-child, .no-flex-gap .pg-btn > :first-child, .no-flex-gap .btn > :first-child,
+  .no-flex-gap .np-btn > :first-child, .no-flex-gap .crumb > :first-child, .no-flex-gap .chip-btn > :first-child,
+  .no-flex-gap .it-kind > :first-child { margin-right: 6px; }
+  [dir="rtl"].no-flex-gap .side-link > :first-child, [dir="rtl"].no-flex-gap .pg-btn > :first-child, [dir="rtl"].no-flex-gap .btn > :first-child,
+  [dir="rtl"].no-flex-gap .np-btn > :first-child, [dir="rtl"].no-flex-gap .crumb > :first-child, [dir="rtl"].no-flex-gap .chip-btn > :first-child,
+  [dir="rtl"].no-flex-gap .it-kind > :first-child { margin-right: 0; margin-left: 6px; }
   .no-flex-gap .head-actions > *, .no-flex-gap .hero-actions > *, .no-flex-gap .callout > * { margin: 0 10px 10px 0; }
   [dir="rtl"].no-flex-gap .head-actions > *, [dir="rtl"].no-flex-gap .hero-actions > *, [dir="rtl"].no-flex-gap .callout > * { margin: 0 0 10px 10px; }
   .no-flex-gap .pg-pos { margin: 0 12px; }
