@@ -82,13 +82,6 @@ folder, and want people to get it.
   run `export` and then `python -I scripts/build_course.py links`, and commit `downloads.json`.
 - **Only some languages:** add `--package ur` (repeat for more) to `all`.
 - **Changed text in `translations/`:** run `python -I scripts/check_translations.py` first.
-- **Picture descriptions for a video** (what it shows but doesn't say, for blind learners): put a
-  second caption file in the lesson's Subtitles folder, named like the video plus
-  "(descriptions)", for example `5 - The Human Learning Algorithm (descriptions).vtt`. Each cue is
-  a time and one line ("Picture 1: …"). The player adds the lines to that video's transcript, in
-  italics, at their times; they never show as captions. Only videos that need them get one.
-- **New captions from the dubbing tool:** the course reads `.vtt` only. Convert an `.srt` first
-  (add a `WEBVTT` line at the top and use `.` instead of `,` in the times).
 
 ## What you need on the computer
 

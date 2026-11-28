@@ -12,8 +12,7 @@ Expected layout (English is the reference for which items each lesson has):
     <root>/
       en — English/
         Introduction/            videos "N - Title.mp4", activities "N - Title.zip"
-          Subtitles/             "N - Title.vtt", one per video; optionally
-                                 "N - Title (descriptions).vtt" (transcript only)
+          Subtitles/             "N - Title.vtt", one per video
         Lesson 1 - …/ … Lesson 4 - …/   same as Introduction
         Resources/               1 - Teacher Guide (Doc), 2 - Worksheet (Doc),
                                  3 - Worksheet example (Doc), 4 - Slides (Slides)
@@ -53,10 +52,6 @@ RESOURCES = {
 LEFTOVER_EXT = (".docx", ".pdf", ".pptx")
 
 NUMBERED = re.compile(r"^\s*(\d+)\s*-\s*(.+?)\s*$")
-# A video's picture descriptions sit next to its caption, named like it plus "(descriptions)":
-# "5 - The Human Learning Algorithm (descriptions).vtt". Optional; the player adds them to the
-# transcript only.
-DESCRIPTIONS = re.compile(r"\s*\(descriptions\)\s*$", re.I)
 LESSON_DIR = re.compile(r"(\d+)\s*-\s*\S")  # "Lesson 1 - …", "الدرس 1 - …", "Somo la 1 - …"
 UA = {"User-Agent": "Mozilla/5.0 (check_course.py)"}
 
@@ -229,7 +224,7 @@ def classify_version_folder(version, entries, rep, path, has_resources):
 
 
 def scan_lesson(version, folder, rep):
-    """Return {"videos": {n: [e]}, "acts": {n: [e]}, "caps": {n: [e]}, "descs": {n: [e]}, "subs": folder|None}."""
+    """Return {"videos": {n: [e]}, "acts": {n: [e]}, "caps": {n: [e]}, "subs": folder|None}."""
     kids = list_folder(folder.id, folder.path)
     subdirs = [k for k in kids if k.is_folder]
     files = [k for k in kids if not k.is_folder]
@@ -253,19 +248,13 @@ def scan_lesson(version, folder, rep):
             rep.error(version, folder.path, f"{len(subdirs)} subfolders, expected 1: " + ", ".join(s.name for s in subdirs))
     if subdirs:
         subs = subdirs[0]
-    caps, descs, stray = {}, {}, []
+    caps, stray = {}, []
     if subs:
         for e in list_folder(subs.id, subs.path):
             if e.is_folder:
                 rep.warn(version, e.path, "unexpected folder inside subtitles folder")
             elif not e.name.lower().endswith(".vtt"):
                 stray.append(e.name)
-            elif DESCRIPTIONS.search(e.name[:-4]):
-                m = NUMBERED.match(DESCRIPTIONS.sub("", e.name[:-4]))
-                if not m:
-                    rep.error(version, e.path, 'descriptions name is not "N - Title (descriptions).vtt"')
-                else:
-                    descs.setdefault(int(m.group(1)), []).append(e)
             elif not NUMBERED.match(e.name[:-4]):
                 rep.error(version, e.path, 'caption name is not "N - Title.vtt"')
             else:
@@ -274,7 +263,7 @@ def scan_lesson(version, folder, rep):
         exts = sorted({n.rsplit(".", 1)[-1].lower() if "." in n else "(no ext)" for n in stray})
         rep.warn(version, subs.path, f"{len(stray)} non-.vtt files ({', '.join('.' + x for x in exts)}) "
                                      f"next to the captions: {', '.join(sorted(stray)[:3])}{', …' if len(stray) > 3 else ''}")
-    return {"videos": videos, "acts": acts, "caps": caps, "descs": descs, "subs": subs}
+    return {"videos": videos, "acts": acts, "caps": caps, "subs": subs}
 
 
 def check_lesson(version, n, folder, scan, ref, rep):
@@ -321,11 +310,6 @@ def check_lesson(version, n, folder, scan, ref, rep):
             stem_c = es[0].name[:-4].strip()
             if stem_v != stem_c:
                 rep.warn(version, es[0].path, f"caption title differs from video {stem_v!r}")
-    for num, es in sorted(scan.get("descs", {}).items()):
-        if num not in videos:
-            rep.error(version, es[0].path, f"descriptions {num} match no video")
-        if len(es) > 1:
-            rep.error(version, subs_path, f"duplicate descriptions for {num}: " + ", ".join(e.name for e in es))
     return {
         "videos": len(videos),
         "acts": len(acts),
@@ -512,14 +496,9 @@ def main():
     if not args.no_vtt:
         caps = [(v, n, num, e) for v, scans in lesson_scans.items() for n, s in scans.items()
                 for num, es in s["caps"].items() for e in es]
-        descs = [(v, e) for v, scans in lesson_scans.items() for s in scans.values()
-                 for es in s.get("descs", {}).values() for e in es]
         with cf.ThreadPoolExecutor(8) as ex:
             digests = list(ex.map(lambda t: check_vtt(t[0], t[3], rep), caps))
-            desc_ok = list(ex.map(lambda t: check_vtt(t[0], t[1], rep), descs))
         bad_vtt, by_key = {}, {}
-        for (v, _e), ok in zip(descs, desc_ok):
-            bad_vtt[v] = bad_vtt.get(v, 0) + (not ok)
         for (v, n, num, e), d in zip(caps, digests):
             bad_vtt[v] = bad_vtt.get(v, 0) + (not d)
             if d:
