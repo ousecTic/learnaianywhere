@@ -218,6 +218,11 @@
       border: 2px solid #FCA5A5;
     }
 
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+
     .correct-answer {
       text-align: center;
       padding: 12px 20px;
@@ -733,6 +738,12 @@
           feedbackMessage.className = 'feedback-message correct show';
         } else {
           feedbackMessage.textContent = t('ui.feedbackIncorrect');
+          // Heard with the result by screen readers ("Incorrect. Correct Answer: C) ..."),
+          // which read only the focused result; on screen the box below shows it.
+          var heard = document.createElement('span');
+          heard.className = 'sr-only';
+          heard.textContent = '. ' + t('ui.correctAnswerLabel') + ' ' + question.correctAnswer;
+          feedbackMessage.appendChild(heard);
           feedbackMessage.className = 'feedback-message incorrect show';
         }
 
