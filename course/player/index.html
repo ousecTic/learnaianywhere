@@ -563,8 +563,9 @@
       var sd = countDone(section.items), open = !!expanded[section.id];
       html += '<div class="group">' +
         '<button class="group-head" type="button" data-section="' + esc(section.id) + '" aria-expanded="' + open + '">' +
-        '<span class="group-titles"><span class="g-kicker">' + esc(section.kicker) + '</span><span class="g-title">' + esc(section.title) + '</span></span>' +
-        '<span class="g-count' + (sd === section.items.length ? ' all' : '') + '">' + sd + '/' + section.items.length + '</span>' +
+        '<span class="group-titles"><span class="g-kicker">' + esc(section.kicker) + '</span>' + '<span class="sr-only">, </span>' + '<span class="g-title">' + esc(section.title) + '</span></span>' +
+        '<span class="g-count' + (sd === section.items.length ? ' all' : '') + '"><span aria-hidden="true">' + sd + '/' + section.items.length + '</span>' +
+        '<span class="sr-only">, ' + esc(t('sectionDone', { done: sd, total: section.items.length })) + '</span></span>' +
         '<span class="flip">' + icon('chev', 'chev') + '</span></button><ol class="group-items">';
       section.items.forEach(function (item) {
         var cls = 'it' + (done[item.id] ? ' done' : '') + (current === item ? ' current' : '');
@@ -640,8 +641,8 @@
       var tag = sd === len ? '<span class="tag done">' + esc(t('tagDone')) + '</span>'
         : sd ? '<span class="tag progress">' + esc(t('tagInProgress')) + '</span>'
         : '<span class="tag">' + esc(t('activities', { total: len })) + '</span>';
-      html += '<a class="card" href="#/' + esc(firstOpenItem(section.items).id) + '">' + tag +
-        '<span class="g-kicker">' + esc(section.kicker) + '</span><span class="g-title">' + esc(section.title) + '</span>' +
+      html += '<a class="card" href="#/' + esc(firstOpenItem(section.items).id) + '">' + tag + '<span class="sr-only">, </span>' +
+        '<span class="g-kicker">' + esc(section.kicker) + '</span>' + '<span class="sr-only">, </span>' + '<span class="g-title">' + esc(section.title) + '</span>' + '<span class="sr-only">, </span>' +
         '<span class="card-meta">' + esc(t('sectionDone', { done: sd, total: len })) +
         '<span class="bar" aria-hidden="true"><span style="width:' + (100 * sd / len) + '%"></span></span></span></a>';
     });
@@ -737,7 +738,7 @@
   function renderSteps(item) {
     var section = item.section;
     var html = '<nav class="steps" aria-label="' + esc(section.title) + '"><div class="steps-head">' +
-      (section.kicker ? '<span class="g-kicker">' + esc(section.kicker) + '</span>' : '') +
+      (section.kicker ? '<span class="g-kicker">' + esc(section.kicker) + '</span>' + '<span class="sr-only">, </span>' : '') +
       '<span class="g-title">' + esc(section.title) + '</span></div><ol class="group-items">';
     section.items.forEach(function (it) {
       var cls = 'it' + (done[it.id] ? ' done' : '') + (it === item ? ' current' : '');
