@@ -661,11 +661,23 @@
         screen.className = '';
       }
 
+      // The progress line on screen is hidden from screen readers; they hear it with the question
+      // ("Question 2 of 4. What is ..."), which is where focus goes after Next.
+      function setQuestion(progress, text) {
+        progressText.textContent = progress;
+        progressText.setAttribute('aria-hidden', 'true');
+        questionText.textContent = '';
+        var heard = document.createElement('span');
+        heard.className = 'sr-only';
+        heard.textContent = progress + '. ';
+        questionText.appendChild(heard);
+        questionText.appendChild(document.createTextNode(String(text)));
+      }
+
       function loadQuestion(index) {
         var data = getQuizData();
         var question = data[index];
-        progressText.textContent = tFmt('ui.progress', {n: index + 1, total: data.length});
-        questionText.textContent = question.question;
+        setQuestion(tFmt('ui.progress', {n: index + 1, total: data.length}), question.question);
 
         // Clear previous options
         answerOptions.innerHTML = '';
@@ -769,7 +781,7 @@
         var data = getQuizData();
         if (currentQuestionIndex < data.length) {
           loadQuestion(currentQuestionIndex);
-          focusEl(progressText);
+          focusEl(questionText);
         } else {
           showReview();
         }
@@ -783,8 +795,7 @@
 
         showScreen(questionScreen);
 
-        progressText.textContent = tFmt('ui.progressReview', {n: index + 1, total: data.length});
-        questionText.textContent = question.question;
+        setQuestion(tFmt('ui.progressReview', {n: index + 1, total: data.length}), question.question);
 
         // Clear and recreate options
         answerOptions.innerHTML = '';
@@ -825,7 +836,7 @@
         inReviewMode = true;
         nextBtn.textContent = t('ui.backToReview');
         nextBtn.className = 'btn-primary';
-        focusEl(progressText);
+        focusEl(questionText);
       }
 
       function showReview(focusIndex) {
@@ -902,7 +913,7 @@
         startBtn.addEventListener('click', function() {
           showScreen(questionScreen);
           loadQuestion(0);
-          focusEl(progressText);
+          focusEl(questionText);
         });
 
         nextBtn.addEventListener('click', nextQuestion);

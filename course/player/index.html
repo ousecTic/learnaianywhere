@@ -140,7 +140,7 @@
 
   /* ---------- Pager ---------- */
   .pager {
-    flex: none; min-height: var(--pager-h); display: flex; align-items: center; gap: 12px;
+    flex: none; min-height: var(--pager-h); display: flex; align-items: center; gap: 12px; flex-wrap: wrap; row-gap: 8px;
     padding-top: 8px; padding-bottom: calc(8px + env(safe-area-inset-bottom)); padding-block: 8px calc(8px + env(safe-area-inset-bottom));
     padding-left: 12px; padding-right: 12px; padding-inline: max(12px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-right));
     background: var(--surface); border-top: 1px solid var(--line);
@@ -195,6 +195,7 @@
   .transcript-text { max-height: 40vh; overflow-y: auto; padding: 0 16px 12px; line-height: 1.6; max-width: 70ch; }
   .transcript-text p { margin: 0 0 12px; }
   .transcript-text .transcript-desc { color: var(--muted); padding-left: 12px; border-left: 3px solid var(--line); }
+  @supports not (font-synthesis: style) { .transcript-text .transcript-desc em { font-family: Roboto, "Noto Sans", sans-serif; } }
   [dir="rtl"] .transcript-text .transcript-desc { padding-left: 0; border-left: 0; padding-right: 12px; border-right: 3px solid var(--line); }
   .callout {
     flex: none; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 14px 16px; border-radius: 14px;
@@ -221,7 +222,8 @@
   .hero-progress { max-width: 420px; font-size: 14px; color: var(--muted); }
   .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
   .hero-actions .btn { max-width: 100%; }
-  .hero-actions .btn span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hero-actions .btn { height: auto; padding-top: 8px; padding-bottom: 8px; }
+  .hero-actions .btn span { overflow-wrap: anywhere; }
   .section-title { font-size: 1.5rem; font-weight: 600; margin: 32px 4px 14px; }
   .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
   .card {
@@ -259,6 +261,21 @@
   .scrim { display: none; }
   .steps { display: none; }
 
+  /* ---------- Browsers without flex gap (Android 9's WebView and older) ---------- */
+  .no-flex-gap .topbar > * + *, .no-flex-gap .side-link > * + *, .no-flex-gap .group-head > * + *,
+  .no-flex-gap .it > * + *, .no-flex-gap .pg-btn > * + *, .no-flex-gap .btn > * + *,
+  .no-flex-gap .np-btn > * + *, .no-flex-gap .np-bar > * + *, .no-flex-gap .side-head > * + * { margin-left: 8px; }
+  .no-flex-gap .crumb > * + *, .no-flex-gap .chip-btn > * + *, .no-flex-gap .it-kind > * + * { margin-left: 5px; }
+  [dir="rtl"].no-flex-gap .topbar > * + *, [dir="rtl"].no-flex-gap .side-link > * + *, [dir="rtl"].no-flex-gap .group-head > * + *,
+  [dir="rtl"].no-flex-gap .it > * + *, [dir="rtl"].no-flex-gap .pg-btn > * + *, [dir="rtl"].no-flex-gap .btn > * + *,
+  [dir="rtl"].no-flex-gap .np-btn > * + *, [dir="rtl"].no-flex-gap .np-bar > * + *, [dir="rtl"].no-flex-gap .side-head > * + *,
+  [dir="rtl"].no-flex-gap .crumb > * + *, [dir="rtl"].no-flex-gap .chip-btn > * + *, [dir="rtl"].no-flex-gap .it-kind > * + * { margin-left: 0; margin-right: 8px; }
+  .no-flex-gap .head-actions > *, .no-flex-gap .hero-actions > *, .no-flex-gap .callout > * { margin: 0 10px 10px 0; }
+  [dir="rtl"].no-flex-gap .head-actions > *, [dir="rtl"].no-flex-gap .hero-actions > *, [dir="rtl"].no-flex-gap .callout > * { margin: 0 0 10px 10px; }
+  .no-flex-gap .pg-pos { margin: 0 12px; }
+  .no-flex-gap .hero > * + *, .no-flex-gap .item > * + * { margin-top: 14px; }
+  .no-flex-gap .card > * + * { margin-top: 6px; }
+
   /* ---------- Mobile ---------- */
   @media (max-width: 899px) {
     .sidebar {
@@ -273,7 +290,7 @@
     }
     .side-head .brand-logo { height: 26px; }
     .side-head .spacer { flex: 1; }
-    .scrim { position: fixed; inset: 0; background: rgba(0, 0, 0, .45); z-index: 45; }
+    .scrim { position: fixed; top: 0; right: 0; bottom: 0; left: 0; inset: 0; background: rgba(0, 0, 0, .45); z-index: 45; }
     .scrim.open { display: block; }
     .item { padding-top: 14px; padding-bottom: 14px; gap: 12px; }
     .item h1 { font-size: 1.25rem; }
@@ -378,6 +395,18 @@
   </div>
 </div>
 
+<script>
+  // Browsers before 2020 (Android 9's WebView) lay out flex boxes without "gap": mark the page so
+  // the margins in the stylesheet stand in for it.
+  (function () {
+    var d = document.createElement('div');
+    d.style.cssText = 'display:flex;flex-direction:column;row-gap:1px;position:absolute;visibility:hidden';
+    d.appendChild(document.createElement('div')); d.appendChild(document.createElement('div'));
+    document.documentElement.appendChild(d);
+    if (d.scrollHeight !== 1) document.documentElement.className += ' no-flex-gap';
+    document.documentElement.removeChild(d);
+  })();
+</script>
 <script>
 (function () {
   'use strict';
