@@ -3,7 +3,7 @@
   "course": {
     "name": "AI Literacy for Everyone",
     "slug": "ai-literacy-for-everyone",
-    "version": "1.9"
+    "version": "1.10"
   },
   "drive": {
     "root": "1icEyszg_HXjxPHUZmlp_1_Zb3icZpR1p"
@@ -30,8 +30,8 @@
     { "id": "sw-TZ", "name": "Swahili (Tanzania)", "lang": "sw", "folder": ["sw", "sw-TZ"], "sharedResources": true }
   ],
   "neuropocket": {
-    "version": "1.9.1",
+    "version": "1.10.0",
     "file": "neuropocket-offline.html",
-    "sha256": "754a8f1d604a614718f524936564f60ccf3e961b96de47c41480d3ce0eb272ad"
+    "sha256": "cacceb53e02a89b338ee92d07f756d2c9c7b326dc21dea97ebf7ede12e239a6d"
   }
 }
