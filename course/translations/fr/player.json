@@ -43,6 +43,7 @@
     "kindQuiz": "Quiz",
     "kindWorksheet": "Feuille de travail",
     "kindPdf": "PDF",
-    "kindApp": "Application"
+    "kindApp": "Application",
+    "transcript": "Transcription"
   }
 }

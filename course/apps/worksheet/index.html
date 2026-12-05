@@ -66,7 +66,7 @@
     }
 
     .lang-selector select {
-      font-size: 0.8rem;
+      font-size: 0.875rem;
       border: 1px solid #E5E7EB;
       border-radius: 6px;
       padding: 0.25rem 0.5rem;
@@ -77,8 +77,8 @@
     }
 
     .lang-selector select:hover {
-      border-color: #258EC2;
-      color: #258EC2;
+      border-color: #1D74A3;
+      color: #1D74A3;
     }
 
     .header {
@@ -87,7 +87,7 @@
     }
 
     h1 {
-      color: #258EC2;
+      color: #1D74A3;
       font-size: 1.75rem;
       font-weight: 700;
       margin-bottom: 0.5rem;
@@ -126,7 +126,7 @@
       padding: 0.75rem;
       background: #F9FAFB;
       border-radius: 8px;
-      border-left: 3px solid #258EC2;
+      border-left: 3px solid #1D74A3;
     }
 
     .form-group {
@@ -156,9 +156,11 @@
       transition: border-color 0.3s ease;
     }
 
+    /* A clear ring shows where typing goes, not only a thin border colour. */
     textarea:focus {
-      outline: none;
-      border-color: #258EC2;
+      outline: 3px solid #1D74A3;
+      outline-offset: 2px;
+      border-color: #1D74A3;
     }
 
     .controls {
@@ -186,7 +188,7 @@
     }
 
     .auto-save-status.saving {
-      color: #258EC2;
+      color: #1D74A3;
       background: #E0F2FE;
     }
 
@@ -285,18 +287,18 @@
       }
 
       .example {
-        font-size: 0.85rem;
+        font-size: 0.875rem;
         padding: 0.625rem;
       }
 
       textarea {
         min-height: 200px;
-        font-size: 16px;
+        font-size: 1rem;
         padding: 0.875rem;
       }
 
       .auto-save-status {
-        font-size: 0.85rem;
+        font-size: 0.875rem;
         padding: 0.625rem;
         min-height: 40px;
       }
@@ -308,7 +310,7 @@
       }
 
       .footer {
-        font-size: 0.8rem;
+        font-size: 0.875rem;
         margin-top: 1.5rem;
       }
     }
@@ -317,7 +319,7 @@
        Arabic and Urdu scripts have no italic, and slanting them makes them hard to read. */
     html[dir="rtl"] .example {
       border-left: 0;
-      border-right: 3px solid #258EC2;
+      border-right: 3px solid #1D74A3;
       font-style: normal;
     }
 
@@ -332,7 +334,7 @@
   </script>
 </head>
 <body>
-  <div class="container">
+  <main class="container">
     <div class="card">
       <div class="lang-selector">
         <select id="langSelect" onchange="setLanguage(this.value)"></select>
@@ -344,8 +346,8 @@
       </div>
 
       <div class="question-section">
-        <p class="question"></p>
-        <div class="example"></div>
+        <p class="question" id="questionText"></p>
+        <div class="example" id="exampleText"></div>
       </div>
 
       <div>
@@ -355,7 +357,7 @@
             id="response"
             name="response"
             placeholder="Type your answer here..."
-            aria-label="Your response to the lesson question"
+            aria-describedby="questionText exampleText"
             autocomplete="off"
             autocorrect="on"
             spellcheck="true"
@@ -378,12 +380,15 @@
         <p>Your responses are saved locally on this device</p>
       </div>
     </div>
-  </div>
+  </main>
 
   <script>
     // Filled in by scripts/build-apps.mjs:
     // { languages: [{ code, label, dir }], lessons: { "1": { en: {...}, fr: {...}, ... }, ... } }
     var COURSE_TEXT = /*COURSE_TEXT*/null;
+
+    // "Language" in each course language, to name the language menu for screen readers.
+    var LANGUAGE_WORD = { en: 'Language', fr: 'Langue', es: 'Idioma', pt: 'Idioma', ar: 'اللغة', hi: 'भाषा', sw: 'Lugha', ur: 'زبان' };
 
     function readParam(name) {
       var m = new RegExp('[?&]' + name + '=([^&#]*)').exec(window.location.search);
@@ -453,13 +458,13 @@
       document.querySelector('.example').textContent = t('ui.example');
       document.querySelector('label[for="response"]').textContent = t('ui.responseLabel');
       document.getElementById('response').placeholder = t('ui.placeholder');
-      document.getElementById('response').setAttribute('aria-label', t('ui.ariaLabel'));
       document.getElementById('clearBtn').textContent = t('ui.clearBtn');
       var footerPs = document.querySelectorAll('.footer p');
       footerPs[0].textContent = t('ui.footerBrand');
       footerPs[1].textContent = t('ui.footerSave');
       document.getElementById('statusText').textContent = t('ui.statusInit');
       document.getElementById('langSelect').value = currentLang;
+      document.getElementById('langSelect').setAttribute('aria-label', LANGUAGE_WORD[currentLang] || 'Language');
     }
 
     function setLanguage(lang) {

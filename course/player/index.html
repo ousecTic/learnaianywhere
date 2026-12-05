@@ -29,10 +29,10 @@
     --surface: #ffffff;
     --surface-2: #f3f4f6;
     --text: #000000;
-    --muted: #71717a;
+    --muted: #63636b;
     --line: #e5e7eb;
-    --brand: #258ec2;
-    --brand-dark: #1c6e99;
+    --brand: #1D74A3;
+    --brand-dark: #185F85;
     --brand-ink: #ffffff;
     --brand-soft: #eff6ff;
     --done: #10b981;
@@ -68,7 +68,7 @@
   .app { display: flex; flex-direction: column; height: 100vh; height: var(--app-h, 100vh); }
   .topbar {
     flex: none; height: var(--header-h); display: flex; align-items: center; gap: 8px;
-    padding-block: 0; padding-inline: max(12px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-right));
+    padding-top: 0; padding-bottom: 0; padding-block: 0; padding-left: 12px; padding-right: 12px; padding-inline: max(12px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-right));
     background: var(--surface); border-bottom: 1px solid var(--line); position: relative; z-index: 30;
   }
   .brand { display: flex; align-items: center; text-decoration: none; min-width: 0; height: 100%; }
@@ -79,7 +79,7 @@
   }
   .icon-btn:hover { background: var(--surface-2); }
   .np-btn {
-    display: inline-flex; align-items: center; gap: 8px; height: 40px; padding-block: 0; padding-inline: 8px 14px; border-radius: var(--radius);
+    display: inline-flex; align-items: center; gap: 8px; height: 40px; padding-top: 0; padding-bottom: 0; padding-block: 0; padding-left: 8px; padding-right: 14px; padding-inline: 8px 14px; border-radius: var(--radius);
     border: 1px solid var(--line); background: var(--surface); cursor: pointer; font-weight: 500; font-size: 15px; flex: none;
   }
   .np-btn:hover { border-color: var(--brand); color: var(--brand); }
@@ -101,7 +101,7 @@
   .side-link:hover { background: var(--surface-2); }
   .side-link.current { background: var(--brand-soft); color: var(--brand); }
   .side-progress { padding: 8px 12px 14px; font-size: 14px; color: var(--muted); }
-  .side-version { padding: 14px 12px 0; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); }
+  .side-version { padding: 14px 12px 0; font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); }
   .app-settings { width: 100%; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: transparent; cursor: pointer; font-weight: 500; text-align: start; }
   .home-settings { margin: 12px 4px 0; }
   .bar { display: block; height: 8px; border-radius: 99px; background: var(--surface-2); overflow: hidden; margin-top: 6px; }
@@ -113,16 +113,16 @@
   }
   .group-head:hover { background: var(--surface-2); }
   .group-titles { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.25; }
-  .g-kicker { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .g-kicker { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
   .g-title { font-weight: 650; }
-  .g-count { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .g-count { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
   .g-count.all { color: var(--done-ink); font-weight: 700; }
   .chev { transition: transform .2s ease; color: var(--muted); }
   .group-head[aria-expanded="true"] .chev { transform: rotate(90deg); }
   .group-items { list-style: none; margin: 2px 0 4px; padding: 0; }
   .group-head[aria-expanded="false"] + .group-items { display: none; }
   .it {
-    display: flex; align-items: center; gap: 10px; padding-block: 8px; padding-inline: 14px 12px; min-height: 44px; border-radius: 10px;
+    display: flex; align-items: center; gap: 10px; padding-top: 8px; padding-bottom: 8px; padding-block: 8px; padding-left: 14px; padding-right: 12px; padding-inline: 14px 12px; min-height: 44px; border-radius: 10px;
     text-decoration: none; font-size: 15px; line-height: 1.3;
   }
   .it:hover { background: var(--surface-2); }
@@ -134,15 +134,15 @@
   .it.current .status { border-color: var(--brand); }
   .it.done .status { background: var(--done); border-color: var(--done); color: #fff; }
   .it-title { flex: 1; min-width: 0; }
-  .it-kind { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 4px; flex: none; }
+  .it-kind { font-size: 14px; color: var(--muted); display: flex; align-items: center; gap: 4px; flex: none; }
   .it-kind svg.i { width: 16px; height: 16px; }
   .it.current .it-kind { color: inherit; }
 
   /* ---------- Pager ---------- */
   .pager {
-    flex: none; min-height: var(--pager-h); display: flex; align-items: center; gap: 12px;
-    padding-block: 8px calc(8px + env(safe-area-inset-bottom));
-    padding-inline: max(12px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-right));
+    flex: none; min-height: var(--pager-h); display: flex; align-items: center; gap: 12px; flex-wrap: wrap; row-gap: 8px;
+    padding-top: 8px; padding-bottom: calc(8px + env(safe-area-inset-bottom)); padding-block: 8px calc(8px + env(safe-area-inset-bottom));
+    padding-left: 12px; padding-right: 12px; padding-inline: max(12px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-right));
     background: var(--surface); border-top: 1px solid var(--line);
     position: relative; z-index: 25; /* above NeuroPocket, which follows its slot as the view scrolls */
   }
@@ -153,21 +153,22 @@
   }
   .pg-btn:hover:not(:disabled) { border-color: var(--brand); }
   .pg-btn:disabled { opacity: .4; cursor: default; }
-  .pg-btn.next { margin-inline-start: auto; background: var(--brand); color: var(--brand-ink); border-color: var(--brand); text-align: end; }
+  .pg-btn.next { margin-left: auto; margin-inline-start: auto; background: var(--brand); color: var(--brand-ink); border-color: var(--brand); text-align: end; }
+  [dir="rtl"] .pg-btn.next { margin-left: 0; margin-right: auto; }
   .pg-btn.next:hover:not(:disabled) { background: var(--brand-dark); border-color: var(--brand-dark); }
   .pg-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; }
   .pg-label { font-weight: 600; }
-  .pg-sub { font-size: 13px; opacity: .8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pg-sub { font-size: 14px; opacity: .8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .pg-pos { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
   /* ---------- Item view ---------- */
   .item {
     display: flex; flex-direction: column; gap: 14px; height: 100%; max-width: 1180px; margin: 0 auto;
-    padding-block: 18px; padding-inline: max(20px, env(safe-area-inset-left)) max(20px, env(safe-area-inset-right));
+    padding-top: 18px; padding-bottom: 18px; padding-block: 18px; padding-left: 20px; padding-right: 20px; padding-inline: max(20px, env(safe-area-inset-left)) max(20px, env(safe-area-inset-right));
   }
   .item-head { display: flex; align-items: flex-start; gap: 12px; flex-wrap: wrap; flex: none; }
   .item-titles { flex: 1; min-width: 200px; }
-  .crumb { font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; display: flex; align-items: center; gap: 6px; }
+  .crumb { font-size: 14px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; display: flex; align-items: center; gap: 6px; }
   .crumb svg.i { width: 16px; height: 16px; }
   .item h1 { font-size: 1.5rem; font-weight: 700; line-height: 1.25; margin: 2px 0 0; outline: none; }
   .head-actions { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -189,6 +190,20 @@
   .stage-card .big-icon { width: 56px; height: 56px; color: var(--brand); margin: 0 auto 8px; }
   .stage-card p { color: var(--muted); margin: 4px 0 18px; }
 
+  .transcript { flex: none; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+  .transcript summary { cursor: pointer; padding: 12px 16px; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+  /* Opened, the transcript shows in full and the page scrolls: no box that scrolls inside the page.
+     Lines stay about 70 characters long, so they're easy to follow. */
+  .transcript-text { padding: 0 16px 12px; line-height: 1.6; }
+  .transcript-text p { margin: 0 0 12px; max-width: 70ch; }
+  /* With the transcript open, a wide screen lays the item out like a phone does: the video keeps its
+     size and the page grows, instead of the video shrinking to make room. */
+  .item.reading { height: auto; min-height: 100%; }
+  .item.reading .stage-video { flex: none; }
+  .item.reading .stage-video video { height: auto; max-height: var(--reading-video-h, 70vh); }
+  .transcript-text .transcript-desc { color: var(--muted); padding-left: 12px; border-left: 3px solid var(--line); }
+  @supports not (font-synthesis: style) { .transcript-text .transcript-desc em { font-family: Roboto, "Noto Sans", sans-serif; } }
+  [dir="rtl"] .transcript-text .transcript-desc { padding-left: 0; border-left: 0; padding-right: 12px; border-right: 3px solid var(--line); }
   .callout {
     flex: none; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 14px 16px; border-radius: 14px;
     background: var(--brand-soft); border: 1px solid var(--line);
@@ -203,18 +218,19 @@
   .btn.secondary:hover { border-color: var(--brand); color: var(--brand); background: var(--surface); }
 
   /* ---------- Home ---------- */
-  .home { max-width: 1100px; margin: 0 auto; padding-block: 28px 40px; padding-inline: max(20px, env(safe-area-inset-left)) max(20px, env(safe-area-inset-right)); }
+  .home { max-width: 1100px; margin: 0 auto; padding-top: 28px; padding-bottom: 40px; padding-block: 28px 40px; padding-left: 20px; padding-right: 20px; padding-inline: max(20px, env(safe-area-inset-left)) max(20px, env(safe-area-inset-right)); }
   .hero {
     background: linear-gradient(var(--brand-soft), var(--surface)); border: 1px solid var(--line); border-radius: 16px; padding: 32px; box-shadow: var(--shadow);
     display: flex; flex-direction: column; gap: 14px;
   }
-  .hero .kicker { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--brand); }
+  .hero .kicker { font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--brand); }
   .hero h1 { margin: 0; font-size: clamp(1.9rem, 5vw, 3rem); font-weight: 700; line-height: 1.15; letter-spacing: -.01em; outline: none; }
   .hero p { margin: 0; color: var(--muted); font-size: 1.125rem; max-width: 60ch; }
   .hero-progress { max-width: 420px; font-size: 14px; color: var(--muted); }
   .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
   .hero-actions .btn { max-width: 100%; }
-  .hero-actions .btn span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hero-actions .btn { height: auto; padding-top: 8px; padding-bottom: 8px; }
+  .hero-actions .btn span { overflow-wrap: anywhere; }
   .section-title { font-size: 1.5rem; font-weight: 600; margin: 32px 4px 14px; }
   .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
   .card {
@@ -224,10 +240,10 @@
   .card:hover { border-color: var(--brand); }
   .card .g-title { font-size: 1.1rem; }
   .card-meta { display: block; font-size: 14px; color: var(--muted); margin-top: auto; }
-  .tag { align-self: flex-start; font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 99px; background: var(--surface-2); color: var(--muted); }
+  .tag { align-self: flex-start; font-size: 14px; font-weight: 700; padding: 2px 10px; border-radius: 99px; background: var(--surface-2); color: var(--muted); }
   .tag.done { background: var(--done-soft); color: var(--done-ink); }
   .tag.progress { background: var(--brand-soft); color: var(--brand); }
-  .home-version { margin: 28px 4px 0; font-size: 13px; color: var(--muted); }
+  .home-version { margin: 28px 4px 0; font-size: 14px; color: var(--muted); }
 
   /* Letter spacing and capitals are for Latin script; they break Arabic joining. */
   :lang(ar) .g-kicker, :lang(ar) .crumb, :lang(ar) .hero .kicker,
@@ -241,7 +257,7 @@
   .np.overlay { display: flex; inset: 0; top: 0; left: 0; width: 100% !important; height: 100% !important; z-index: 60; }
   .np-bar {
     display: none; flex: none; align-items: center; gap: 8px; height: var(--header-h);
-    padding-block: 0; padding-inline: max(8px, env(safe-area-inset-left)) max(8px, env(safe-area-inset-right));
+    padding-top: 0; padding-bottom: 0; padding-block: 0; padding-left: 8px; padding-right: 8px; padding-inline: max(8px, env(safe-area-inset-left)) max(8px, env(safe-area-inset-right));
     border-bottom: 1px solid var(--line); background: var(--surface);
   }
   .np.overlay .np-bar { display: flex; }
@@ -252,21 +268,39 @@
   .scrim { display: none; }
   .steps { display: none; }
 
+  /* ---------- Browsers without flex gap (Android 9's WebView and older) ---------- */
+  .no-flex-gap .topbar > * + *, .no-flex-gap .group-head > * + *, .no-flex-gap .it > * + *,
+  .no-flex-gap .np-bar > * + *, .no-flex-gap .side-head > * + * { margin-left: 8px; }
+  [dir="rtl"].no-flex-gap .topbar > * + *, [dir="rtl"].no-flex-gap .group-head > * + *, [dir="rtl"].no-flex-gap .it > * + *,
+  [dir="rtl"].no-flex-gap .np-bar > * + *, [dir="rtl"].no-flex-gap .side-head > * + * { margin-left: 0; margin-right: 8px; }
+  /* Icon-and-label boxes: the label is often plain text, which "> * + *" can't reach. */
+  .no-flex-gap .side-link > :first-child, .no-flex-gap .pg-btn > :first-child, .no-flex-gap .btn > :first-child,
+  .no-flex-gap .np-btn > :first-child, .no-flex-gap .crumb > :first-child, .no-flex-gap .chip-btn > :first-child,
+  .no-flex-gap .it-kind > :first-child { margin-right: 6px; }
+  [dir="rtl"].no-flex-gap .side-link > :first-child, [dir="rtl"].no-flex-gap .pg-btn > :first-child, [dir="rtl"].no-flex-gap .btn > :first-child,
+  [dir="rtl"].no-flex-gap .np-btn > :first-child, [dir="rtl"].no-flex-gap .crumb > :first-child, [dir="rtl"].no-flex-gap .chip-btn > :first-child,
+  [dir="rtl"].no-flex-gap .it-kind > :first-child { margin-right: 0; margin-left: 6px; }
+  .no-flex-gap .head-actions > *, .no-flex-gap .hero-actions > *, .no-flex-gap .callout > * { margin: 0 10px 10px 0; }
+  [dir="rtl"].no-flex-gap .head-actions > *, [dir="rtl"].no-flex-gap .hero-actions > *, [dir="rtl"].no-flex-gap .callout > * { margin: 0 0 10px 10px; }
+  .no-flex-gap .pg-pos { margin: 0 12px; }
+  .no-flex-gap .hero > * + *, .no-flex-gap .item > * + * { margin-top: 14px; }
+  .no-flex-gap .card > * + * { margin-top: 6px; }
+
   /* ---------- Mobile ---------- */
   @media (max-width: 899px) {
     .sidebar {
-      position: fixed; top: 0; bottom: 0; inset-inline-start: 0; width: min(86vw, 340px); z-index: 50; transform: translateX(-102%);
-      transition: transform .25s ease; box-shadow: var(--shadow); padding-top: 0; padding-inline-start: max(10px, env(safe-area-inset-left));
+      position: fixed; top: 0; bottom: 0; left: 0; inset-inline-start: 0; width: 86vw; max-width: 340px; width: min(86vw, 340px); z-index: 50; transform: translateX(-102%);
+      transition: transform .25s ease; box-shadow: var(--shadow); padding-top: 0; padding-left: 10px; padding-inline-start: max(10px, env(safe-area-inset-left));
     }
-    [dir="rtl"] .sidebar { transform: translateX(102%); }
+    [dir="rtl"] .sidebar { transform: translateX(102%); left: auto; right: 0; inset-inline-start: 0; }
     .sidebar.open, [dir="rtl"] .sidebar.open { transform: none; }
     .side-head {
       display: flex; align-items: center; gap: 10px; height: var(--header-h); position: sticky; top: 0; background: var(--surface);
-      z-index: 1; margin: 0 -10px 4px; padding-block: 0; padding-inline: 14px 6px; border-bottom: 1px solid var(--line);
+      z-index: 1; margin: 0 -10px 4px; padding-top: 0; padding-bottom: 0; padding-block: 0; padding-left: 14px; padding-right: 6px; padding-inline: 14px 6px; border-bottom: 1px solid var(--line);
     }
     .side-head .brand-logo { height: 26px; }
     .side-head .spacer { flex: 1; }
-    .scrim { position: fixed; inset: 0; background: rgba(0, 0, 0, .45); z-index: 45; }
+    .scrim { position: fixed; top: 0; right: 0; bottom: 0; left: 0; inset: 0; background: rgba(0, 0, 0, .45); z-index: 45; }
     .scrim.open { display: block; }
     .item { padding-top: 14px; padding-bottom: 14px; gap: 12px; }
     .item h1 { font-size: 1.25rem; }
@@ -274,7 +308,7 @@
     .stage-video video { height: auto; max-height: 70vh; }
     /* A set height, since the item grows with its content: the space between the bars, less the title. */
     .stage-frame, .stage-app, .stage-card {
-      flex: none; height: max(60vh, calc(var(--app-h, 100vh) - var(--header-h) - var(--pager-h) - 120px));
+      flex: none; height: 60vh; height: max(60vh, calc(var(--app-h, 100vh) - var(--header-h) - var(--pager-h) - 120px));
     }
     .pg-sub, .pg-pos-wide { display: none; }
     .pg-btn { max-width: none; }
@@ -293,9 +327,9 @@
   /* A phone held sideways: slimmer bars and a video that fits above the pager with its controls in view. */
   @media (orientation: landscape) and (max-height: 500px) {
     :root { --header-h: 48px; --pager-h: 52px; }
-    .pager { padding-block: 4px calc(4px + env(safe-area-inset-bottom)); }
+    .pager { padding-top: 4px; padding-bottom: calc(4px + env(safe-area-inset-bottom)); padding-block: 4px calc(4px + env(safe-area-inset-bottom)); }
     .pg-btn { min-height: 40px; }
-    .item { padding-block: 8px; gap: 8px; }
+    .item { padding-top: 8px; padding-bottom: 8px; padding-block: 8px; gap: 8px; }
     .item-head { align-items: center; }
     .crumb { display: none; }
     .item h1 { font-size: 1.05rem; }
@@ -359,7 +393,7 @@
   </div>
 </div>
 
-<div class="np" id="np" role="dialog" aria-label="NeuroPocket">
+<div class="np" id="np" aria-label="NeuroPocket">
   <div class="np-bar">
     <button class="chip-btn" id="npClose" type="button">
       <svg class="i flip" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span data-text="backToCourse"></span>
@@ -371,6 +405,18 @@
   </div>
 </div>
 
+<script>
+  // Browsers before 2020 (Android 9's WebView) lay out flex boxes without "gap": mark the page so
+  // the margins in the stylesheet stand in for it.
+  (function () {
+    var d = document.createElement('div');
+    d.style.cssText = 'display:flex;flex-direction:column;row-gap:1px;position:absolute;visibility:hidden';
+    d.appendChild(document.createElement('div')); d.appendChild(document.createElement('div'));
+    document.documentElement.appendChild(d);
+    if (d.scrollHeight !== 1) document.documentElement.className += ' no-flex-gap';
+    document.documentElement.removeChild(d);
+  })();
+</script>
 <script>
 (function () {
   'use strict';
@@ -551,13 +597,14 @@
     var html = '';
     html += '<a class="side-link' + (current ? '' : ' current') + '" href="#/">' + icon('home') + esc(t('courseHome')) + '</a>';
     html += '<div class="side-progress">' + esc(t('yourProgress', { done: n, total: total })) +
-      '<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + total + '" aria-valuenow="' + n + '"><span style="width:' + (100 * n / total) + '%"></span></div></div>';
+      '<div class="bar" role="progressbar" aria-label="' + esc(t('yourProgress', { done: n, total: total })) + '" aria-valuemin="0" aria-valuemax="' + total + '" aria-valuenow="' + n + '"><span style="width:' + (100 * n / total) + '%"></span></div></div>';
     SECTIONS.forEach(function (section) {
       var sd = countDone(section.items), open = !!expanded[section.id];
       html += '<div class="group">' +
         '<button class="group-head" type="button" data-section="' + esc(section.id) + '" aria-expanded="' + open + '">' +
-        '<span class="group-titles"><span class="g-kicker">' + esc(section.kicker) + '</span><span class="g-title">' + esc(section.title) + '</span></span>' +
-        '<span class="g-count' + (sd === section.items.length ? ' all' : '') + '">' + sd + '/' + section.items.length + '</span>' +
+        '<span class="group-titles"><span class="g-kicker">' + esc(section.kicker) + '</span>' + '<span class="sr-only">, </span>' + '<span class="g-title">' + esc(section.title) + '</span></span>' +
+        '<span class="g-count' + (sd === section.items.length ? ' all' : '') + '"><span aria-hidden="true">' + sd + '/' + section.items.length + '</span>' +
+        '<span class="sr-only">, ' + esc(t('sectionDone', { done: sd, total: section.items.length })) + '</span></span>' +
         '<span class="flip">' + icon('chev', 'chev') + '</span></button><ol class="group-items">';
       section.items.forEach(function (item) {
         var cls = 'it' + (done[item.id] ? ' done' : '') + (current === item ? ' current' : '');
@@ -585,12 +632,20 @@
   }
 
   // ---------- Mobile drawer ----------
+  // While the menu is open on a phone, the page behind it can't be reached (inert), and
+  // focus moves into the menu; closing it puts focus back on the menu button.
+  var behindMenu = [document.querySelector('.topbar'), document.querySelector('.main')];
   function openMenu() {
     sidebar.classList.add('open'); scrim.classList.add('open'); menuBtn.setAttribute('aria-expanded', 'true');
+    behindMenu.forEach(function (el) { if (el) el.inert = true; });
     scrollCurrentIntoView();
+    document.getElementById('closeMenu').focus();
   }
   function closeMenu() {
+    var wasOpen = sidebar.classList.contains('open');
     sidebar.classList.remove('open'); scrim.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false');
+    behindMenu.forEach(function (el) { if (el) el.inert = false; });
+    if (wasOpen) menuBtn.focus();
   }
   menuBtn.addEventListener('click', openMenu);
   document.getElementById('closeMenu').addEventListener('click', closeMenu);
@@ -611,7 +666,7 @@
       '<h1 tabindex="-1">' + esc(COURSE.courseName) + '</h1>' +
       '<p>' + esc(n === total ? t('heroFinished') : t('heroText')) + '</p>' +
       '<div class="hero-progress">' + esc(t('activitiesDone', { done: n, total: total })) +
-      '<div class="bar"><span style="width:' + (100 * n / total) + '%"></span></div></div>' +
+      '<div class="bar" aria-hidden="true"><span style="width:' + (100 * n / total) + '%"></span></div></div>' +
       '<div class="hero-actions">' +
       (primary
         ? '<a class="btn" href="#/' + esc(primary.id) + '">' + icon('play') + '<span>' +
@@ -625,10 +680,10 @@
       var tag = sd === len ? '<span class="tag done">' + esc(t('tagDone')) + '</span>'
         : sd ? '<span class="tag progress">' + esc(t('tagInProgress')) + '</span>'
         : '<span class="tag">' + esc(t('activities', { total: len })) + '</span>';
-      html += '<a class="card" href="#/' + esc(firstOpenItem(section.items).id) + '">' + tag +
-        '<span class="g-kicker">' + esc(section.kicker) + '</span><span class="g-title">' + esc(section.title) + '</span>' +
+      html += '<a class="card" href="#/' + esc(firstOpenItem(section.items).id) + '">' + tag + '<span class="sr-only">, </span>' +
+        '<span class="g-kicker">' + esc(section.kicker) + '</span>' + '<span class="sr-only">, </span>' + '<span class="g-title">' + esc(section.title) + '</span>' + '<span class="sr-only">, </span>' +
         '<span class="card-meta">' + esc(t('sectionDone', { done: sd, total: len })) +
-        '<span class="bar"><span style="width:' + (100 * sd / len) + '%"></span></span></span></a>';
+        '<span class="bar" aria-hidden="true"><span style="width:' + (100 * sd / len) + '%"></span></span></span></a>';
     });
     html += '</div><p class="home-version">' + esc(COURSE.courseName) + ' · ' + esc(t('version', { version: COURSE.version })) + '</p>' +
       appSettingsLink('chip-btn home-settings') + '</div>';
@@ -667,7 +722,49 @@
       '<h1 tabindex="-1">' + esc(item.title) + '</h1></div>' +
       '<div class="head-actions">' + actions +
       '<button class="chip-btn done-btn" id="doneBtn" type="button" aria-pressed="false"></button></div></div>' +
-      stage + extra + renderSteps(item) + '</div>';
+      stage + transcriptHTML(item) + extra + renderSteps(item) + '</div>';
+  }
+
+  // A video's transcript under it, made from its captions: for learners who'd rather read,
+  // read it big, read at their own pace or have it read aloud. Opened and closed with the
+  // browser's own <details>, so it works with any keyboard or screen reader.
+  // A caption line wholly in square brackets ("[Picture 1: ...]") describes what is shown,
+  // not said: it stands on its own in the transcript, in italics.
+  function transcriptText(vtt) {
+    var cues = String(vtt).replace(/\r/g, '').split(/\n\n+/);
+    var parts = [];
+    cues.forEach(function (block) {
+      var lines = block.split('\n').filter(function (l) {
+        return l && l !== 'WEBVTT' && !/-->/.test(l) && !/^\d+$/.test(l) && !/^(NOTE|STYLE)\b/.test(l);
+      });
+      var spoken = [];
+      lines.forEach(function (l) {
+        l = l.replace(/<[^>]*>/g, '').trim();
+        if (/^\[[^\]]+\]$/.test(l)) {
+          if (spoken.length) { parts.push({ text: spoken.join(' ') }); spoken = []; }
+          parts.push({ text: l.slice(1, -1), desc: true });
+        } else if (l) spoken.push(l);
+      });
+      if (spoken.length) parts.push({ text: spoken.join(' ') });
+    });
+    // Paragraphs of about five cues, each ending where a sentence ends; a description
+    // ends the paragraph before it.
+    var blocks = [], cur = [];
+    function flush() { if (cur.length) { blocks.push({ text: cur.join(' ') }); cur = []; } }
+    parts.forEach(function (p) {
+      if (p.desc) { flush(); blocks.push(p); return; }
+      cur.push(p.text);
+      if (cur.length >= 5 && /[.!?।۔؟]["”']?$/.test(p.text)) flush();
+    });
+    flush();
+    return blocks;
+  }
+  function transcriptHTML(item) {
+    if (item.type !== 'video' || !item.vtt) return '';
+    return '<details class="transcript"><summary>' + esc(t('transcript')) + '</summary><div class="transcript-text">' +
+      transcriptText(item.vtt).map(function (b) {
+        return b.desc ? '<p class="transcript-desc"><em>' + esc(b.text) + '</em></p>' : '<p>' + esc(b.text) + '</p>';
+      }).join('') + '</div></details>';
   }
 
   // The steps of the current lesson, under the content. On phones and tablets the sidebar
@@ -675,7 +772,7 @@
   function renderSteps(item) {
     var section = item.section;
     var html = '<nav class="steps" aria-label="' + esc(section.title) + '"><div class="steps-head">' +
-      (section.kicker ? '<span class="g-kicker">' + esc(section.kicker) + '</span>' : '') +
+      (section.kicker ? '<span class="g-kicker">' + esc(section.kicker) + '</span>' + '<span class="sr-only">, </span>' : '') +
       '<span class="g-title">' + esc(section.title) + '</span></div><ol class="group-items">';
     section.items.forEach(function (it) {
       var cls = 'it' + (done[it.id] ? ' done' : '') + (it === item ? ' current' : '');
@@ -775,6 +872,24 @@
   prevBtn.addEventListener('click', goPrev);
   nextBtn.addEventListener('click', goNext);
 
+  // Opening or closing a transcript switches its item's layout (see .item.reading).
+  // Just before it opens (a click, or Enter or Space on it), note the video's height, so the
+  // video keeps its size and the Transcript button doesn't move away.
+  document.addEventListener('click', function (e) {
+    var s = e.target.closest ? e.target.closest('.transcript > summary') : null;
+    if (!s || s.parentNode.open) return;
+    var v = document.getElementById('video'), item = s.closest('.item');
+    if (v && v.offsetHeight && item) item.style.setProperty('--reading-video-h', v.offsetHeight + 'px');
+  }, true);
+  // "toggle" doesn't bubble, so listen while it travels down.
+  document.addEventListener('toggle', function (e) {
+    var d = e.target;
+    if (!d.classList || !d.classList.contains('transcript')) return;
+    var item = d.parentNode;
+    while (item && !(item.classList && item.classList.contains('item'))) item = item.parentNode;
+    if (item) item.classList[d.open ? 'add' : 'remove']('reading');
+  }, true);
+
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
       if (np.classList.contains('overlay')) closeNp(); else closeMenu();
@@ -817,6 +932,12 @@
     np.classList.toggle('inline', mode === 'inline');
     np.classList.toggle('overlay', mode === 'overlay');
     document.getElementById('npBtn').setAttribute('aria-pressed', String(mode === 'overlay'));
+    // Full-window NeuroPocket is a dialog over the course: the course behind it is inert.
+    // Shown inside a lesson, it's part of the page.
+    if (mode === 'overlay') { np.setAttribute('role', 'dialog'); np.setAttribute('aria-modal', 'true'); }
+    else { np.removeAttribute('role'); np.removeAttribute('aria-modal'); }
+    var app = document.querySelector('.app');
+    if (app) app.inert = mode === 'overlay';
     if (mode !== 'inline') np.style.top = np.style.left = np.style.width = np.style.height = '';
     placeNp();
   }

@@ -52,7 +52,7 @@
     }
 
     .quiz-container .lang-selector select {
-      font-size: 0.8rem;
+      font-size: 0.875rem;
       border: 1px solid #E5E7EB;
       border-radius: 6px;
       padding: 0.25rem 0.5rem;
@@ -63,8 +63,8 @@
     }
 
     .quiz-container .lang-selector select:hover {
-      border-color: #258EC2;
-      color: #258EC2;
+      border-color: #1D74A3;
+      color: #1D74A3;
     }
 
     .quiz-container .header {
@@ -73,7 +73,7 @@
     }
 
     .quiz-container h1 {
-      color: #258EC2;
+      color: #1D74A3;
       font-size: 1.75rem;
       font-weight: 700;
       margin-bottom: 0.5rem;
@@ -98,7 +98,7 @@
       border-radius: 8px;
       padding: 1.5rem;
       margin: 1.5rem 0;
-      border-left: 3px solid #258EC2;
+      border-left: 3px solid #1D74A3;
     }
 
     .quiz-container .intro-list ol {
@@ -154,7 +154,7 @@
 
     .quiz-container .answer-btn:hover:not(:disabled) {
       background: #F9FAFB;
-      border-color: #258EC2;
+      border-color: #1D74A3;
     }
 
     .quiz-container .answer-btn:disabled {
@@ -173,6 +173,13 @@
       border-color: #FCA5A5;
       color: #991B1B;
     }
+
+    /* Right and wrong are shown by a mark and the border too, not only green and red,
+       for learners who can't tell those colours apart. */
+    .quiz-container .answer-btn.correct::before { content: "\2713\00a0"; font-weight: 700; }
+    .quiz-container .answer-btn.incorrect::before { content: "\2717\00a0"; font-weight: 700; }
+    .quiz-container .answer-btn.correct { border-width: 3px; border-color: #059669; }
+    .quiz-container .answer-btn.incorrect { border-style: dashed; border-width: 3px; border-color: #DC2626; }
 
     .quiz-container .feedback-message {
       text-align: center;
@@ -200,11 +207,11 @@
       border-radius: 8px;
       padding: 1.5rem;
       margin: 1.5rem 0;
-      border-left: 3px solid #258EC2;
+      border-left: 3px solid #1D74A3;
     }
 
-    .quiz-container .explanation h3 {
-      color: #258EC2;
+    .quiz-container .explanation h2 {
+      color: #1D74A3;
       font-size: 1.125rem;
       margin-bottom: 0.75rem;
     }
@@ -221,7 +228,7 @@
 
     .quiz-container .explanation-label {
       font-weight: 700;
-      color: #258EC2;
+      color: #1D74A3;
       margin-bottom: 0.25rem;
       font-size: 0.9375rem;
     }
@@ -242,7 +249,7 @@
 
     .quiz-container .btn-primary {
       padding: 0.75rem 2rem;
-      background: #258EC2;
+      background: #1D74A3;
       color: #FFFFFF;
       border: none;
       border-radius: 8px;
@@ -256,14 +263,14 @@
     }
 
     .quiz-container .btn-primary:hover {
-      background: #1c6e99;
+      background: #185F85;
     }
 
     .quiz-container .score-display {
       text-align: center;
       font-size: 2rem;
       font-weight: 700;
-      color: #258EC2;
+      color: #1D74A3;
       margin: 1.5rem 0;
     }
 
@@ -272,6 +279,11 @@
     }
 
     .quiz-container .review-item {
+      display: block;
+      width: 100%;
+      text-align: start;
+      font: inherit;
+      color: inherit;
       background: #F9FAFB;
       border: 1px solid #E5E7EB;
       border-radius: 8px;
@@ -281,8 +293,13 @@
       transition: all 0.3s ease;
     }
 
+    .quiz-container .review-item:focus-visible {
+      outline: 3px solid #1D74A3;
+      outline-offset: 2px;
+    }
+
     .quiz-container .review-item:hover {
-      border-color: #258EC2;
+      border-color: #1D74A3;
       box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
     }
 
@@ -371,7 +388,7 @@
     html[dir="rtl"] .quiz-container .intro-list,
     html[dir="rtl"] .quiz-container .explanation {
       border-left: 0;
-      border-right: 3px solid #258EC2;
+      border-right: 3px solid #1D74A3;
     }
 
     html[dir="rtl"] .quiz-container .intro-list ol {
@@ -397,7 +414,7 @@
   </script>
 </head>
 <body>
-  <div id="root"></div>
+  <main id="root"></main>
 
   <script>
     // Filled in by scripts/build-apps.mjs:
@@ -470,6 +487,7 @@
       currentLang = lang;
       saveLang(lang);
       applyDirection(lang);
+      focusNext = 'select';
       currentScreen = 'intro';
       currentQuestionIndex = 0;
       userAnswers = [];
@@ -479,12 +497,19 @@
       render();
     }
 
+    // "Language" in each course language, to name the language menu for screen readers.
+    var LANGUAGE_WORD = { en: 'Language', fr: 'Langue', es: 'Idioma', pt: 'Idioma', ar: 'اللغة', hi: 'भाषा', sw: 'Lugha', ur: 'زبان' };
+
     function langSelectorHTML() {
       var options = LANGUAGES.filter(function(l) { return translations[l.code]; }).map(function(l) {
         return '<option value="' + l.code + '"' + (currentLang === l.code ? ' selected' : '') + '>' + l.label + '</option>';
       }).join('');
-      return '<div class="lang-selector"><select onchange="setLanguage(this.value)">' + options + '</select></div>';
+      return '<div class="lang-selector"><select aria-label="' + (LANGUAGE_WORD[currentLang] || 'Language') + '" onchange="setLanguage(this.value)">' + options + '</select></div>';
     }
+
+    // Where keyboard and screen-reader focus goes after the screen is redrawn: the result
+    // after an answer, the heading on a new screen, the question just reviewed.
+    var focusNext = null;
 
     var currentScreen = 'intro';
     var currentQuestionIndex = 0;
@@ -508,6 +533,7 @@
     }
 
     function startQuiz() {
+      focusNext = 'h1';
       currentScreen = 'question';
       currentQuestionIndex = 0;
       userAnswers = [];
@@ -523,6 +549,7 @@
 
       selectedAnswer = answer;
       showFeedback = true;
+      focusNext = '.feedback-message';
 
       userAnswers.push({
         questionId: question.id,
@@ -539,6 +566,7 @@
     }
 
     function nextQuestion() {
+      focusNext = 'h1';
       if (currentQuestionIndex < getQuizData().length - 1) {
         currentQuestionIndex++;
         selectedAnswer = null;
@@ -550,12 +578,14 @@
     }
 
     function viewQuestionFromReview(index) {
+      focusNext = 'h1';
       currentQuestionIndex = index;
       currentScreen = 'reviewQuestion';
       render();
     }
 
     function backToReview() {
+      focusNext = '.review-item[data-index="' + currentQuestionIndex + '"]';
       currentScreen = 'review';
       render();
     }
@@ -617,7 +647,7 @@
           feedbackHTML =
             '<div class="feedback-message ' + (isCorrect ? 'correct' : 'incorrect') + '">' + feedbackLabel + '</div>' +
             '<div class="explanation">' +
-              '<h3>' + t('ui.explanationHeading') + '</h3>' +
+              '<h2>' + t('ui.explanationHeading') + '</h2>' +
               formatExplanation(question.explanation) +
             '</div>' +
             '<button class="btn-primary" onclick="nextQuestion()">' + t('ui.nextBtn') + '</button>';
@@ -632,7 +662,7 @@
                 '<div class="header">' +
                   '<h1>' + t('ui.questionHeading') + '</h1>' +
                 '</div>' +
-                '<img src="' + QUESTION_IMAGES[question.id] + '" alt="' + tFmt('ui.imageAlt', { n: currentQuestionIndex + 1 }) + '" class="question-image">' +
+                '<img src="' + QUESTION_IMAGES[question.id] + '" alt="" class="question-image">' +
                 '<p class="question-text">' + question.question + '</p>' +
                 '<div class="answer-buttons">' +
                   '<button class="answer-btn ' + aiClass + '" onclick="handleAnswer(\'ai\')" ' + disabledAttr + '>' +
@@ -650,7 +680,7 @@
       } else if (currentScreen === 'review') {
         var reviewItems = quizData.map(function(q, index) {
           var ans = userAnswers[index];
-          return '<div class="review-item" onclick="viewQuestionFromReview(' + index + ')">' +
+          return '<button type="button" class="review-item" data-index="' + index + '" onclick="viewQuestionFromReview(' + index + ')">' +
             '<div class="review-item-header">' +
               '<div class="review-item-title">' + tFmt('ui.reviewRound', { n: index + 1 }) + '</div>' +
               '<div class="review-item-result ' + (ans.isCorrect ? 'correct' : 'incorrect') + '">' +
@@ -663,7 +693,7 @@
                 correctAnswer: answerLabel(ans.correctAnswer)
               }) +
             '</div>' +
-          '</div>';
+          '</button>';
         }).join('');
 
         root.innerHTML =
@@ -710,7 +740,7 @@
                 '<div class="header">' +
                   '<h1>' + t('ui.questionHeading') + '</h1>' +
                 '</div>' +
-                '<img src="' + QUESTION_IMAGES[question.id] + '" alt="' + tFmt('ui.imageAlt', { n: currentQuestionIndex + 1 }) + '" class="question-image">' +
+                '<img src="' + QUESTION_IMAGES[question.id] + '" alt="" class="question-image">' +
                 '<p class="question-text">' + question.question + '</p>' +
                 '<div class="answer-buttons">' +
                   '<button class="answer-btn ' + reviewAiClass + '" disabled>' + t('ui.answerAi') + '</button>' +
@@ -720,13 +750,22 @@
                   reviewFeedbackLabel +
                 '</div>' +
                 '<div class="explanation">' +
-                  '<h3>' + t('ui.explanationHeading') + '</h3>' +
+                  '<h2>' + t('ui.explanationHeading') + '</h2>' +
                   formatExplanation(question.explanation) +
                 '</div>' +
                 '<button class="btn-primary" onclick="backToReview()">' + t('ui.backToReviewBtn') + '</button>' +
               '</div>' +
             '</div>' +
           '</div>';
+      }
+
+      if (focusNext) {
+        var target = root.querySelector(focusNext);
+        focusNext = null;
+        if (target) {
+          if (!/^(BUTTON|SELECT|A)$/.test(target.tagName)) target.setAttribute('tabindex', '-1');
+          target.focus();
+        }
       }
     }
 
