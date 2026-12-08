@@ -33,8 +33,10 @@ compress Shrinks the pictures in the exported PDFs for the package and writes
 download Downloads each package's videos and their captions into
          build/course/media/<package id>/<section>/ (section 0 is the
          Introduction, 1-4 the lessons), keeping Drive's "N - Title" names, with a
-         manifest.json. Copies are kept between runs: a file is downloaded again
-         only if it is new or its size in Drive changed. It stops if the folders
+         manifest.json. Copies are kept between runs: captions (.vtt, a few KB
+         each) are always downloaded again, since an edit can keep their size;
+         a video is downloaded again only if it is new or its size or
+         Last-Modified in Drive changed. It stops if the folders
          don't have the expected layout, a video has no caption, or a download
          isn't a real MP4/WebVTT file (for example a Google limit page).
 assemble Puts each package together in build/course/packages/<package id>/<folder>/:
@@ -433,13 +435,20 @@ def cmd_download(settings, packages, out):
         def run(job):
             record, entry, path, check = job
             os.makedirs(os.path.dirname(path), exist_ok=True)
-            _head, size = drive.probe_head(entry.id, 8)
+            if check is is_vtt:
+                # Captions are tiny and an edit can keep their byte count (v1.2 shipped stale
+                # captions that way), so they are always fetched again.
+                record["bytes"] = download_file(entry, path, check)
+                return True
+            _head, size, modified = drive.probe_head(entry.id, 8)
             prev = old.get(entry.id)
-            if prev and prev.get("bytes") == size and prev["file"] == record["file"] and os.path.isfile(path) \
-                    and os.path.getsize(path) == size:
-                record["bytes"] = size
+            # A manifest written before "modified" was recorded is trusted by size once.
+            same_version = prev is not None and prev.get("modified", modified) == modified
+            if prev and same_version and prev.get("bytes") == size and prev["file"] == record["file"] \
+                    and os.path.isfile(path) and os.path.getsize(path) == size:
+                record["bytes"], record["modified"] = size, modified
                 return False
-            record["bytes"] = download_file(entry, path, check)
+            record["bytes"], record["modified"] = download_file(entry, path, check), modified
             if size is not None and record["bytes"] != size:
                 raise BuildError(f"{entry.path}: got {record['bytes']} bytes, Drive says {size}")
             return True
