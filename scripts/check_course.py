@@ -74,14 +74,16 @@ def fetch(url, retries=4, limit=None):
 
 
 def probe_head(file_id, nbytes=32):
-    """First bytes of a file and its total size (from Content-Range), via a ranged download."""
+    """First bytes of a file, its total size (from Content-Range) and its Last-Modified header,
+    via a ranged download. Last-Modified is the time the file was last uploaded or replaced in
+    Drive, so it changes even when an edit keeps the byte count the same."""
     url = f"https://drive.usercontent.google.com/download?id={file_id}&export=download&confirm=t"
     for attempt in range(4):
         try:
             req = urllib.request.Request(url, headers={**UA, "Range": f"bytes=0-{nbytes - 1}"})
             with urllib.request.urlopen(req, timeout=120) as r:
                 total = (r.headers.get("Content-Range") or "").rpartition("/")[2]
-                return r.read(nbytes), int(total) if total.isdigit() else None
+                return r.read(nbytes), int(total) if total.isdigit() else None, r.headers.get("Last-Modified")
         except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
             if (isinstance(e, urllib.error.HTTPError) and e.code in (403, 404)) or attempt == 3:
                 raise
@@ -522,7 +524,7 @@ def main():
         def probe(t):
             v, _, _, e = t
             try:
-                head, size = probe_head(e.id)
+                head, size, _modified = probe_head(e.id)
             except Exception as err:  # noqa: BLE001
                 rep.error(v, e.path, f"video download failed: {err}")
                 return None

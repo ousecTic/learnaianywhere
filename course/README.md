@@ -31,9 +31,10 @@ folder, and want people to get it.
    ```
 
    This exports the documents from Drive, shrinks the PDFs, downloads the videos and captions
-   (only the ones that changed since last time), puts each language's package together and
-   zips it. It takes a few minutes. If something is wrong in Drive, such as a missing caption,
-   it stops and says what.
+   (every caption each time, since they are tiny and an edit can keep their size; a video only
+   when it is new or Drive reports a different size or modified time), puts each language's
+   package together and zips it. It takes a few minutes. If something is wrong in Drive, such as
+   a missing caption, it stops and says what.
 
 3. **Check the packages.** Open `build/course/packages/<language>/<folder>/START HERE.html`
    (for example the English and Urdu ones) and click through a lesson.
