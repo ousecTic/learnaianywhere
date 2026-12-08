@@ -95,7 +95,7 @@ const MODES = [
   { id: 'teach', title: 'I’ll teach it', sub: 'You run the lessons from the slides. One screen for the group and a device per small group is enough.', icon: 'teacher' },
   { id: 'self', title: 'Learners go through it on their own', sub: 'Videos, games and quizzes, at their own pace, on any device.', icon: 'learners' },
   // A whole row of its own, so neither of the two above is left alone in a row.
-  { id: 'team4tech', title: 'Train your organization with Team4Tech', sub: 'A guided version for NGOs, with a certificate. Free.', icon: 'award', wide: true },
+  { id: 'team4tech', title: 'Train your organization with Team4Tech', sub: 'A guided version for education NGOs, with a certificate. Free.', icon: 'award', wide: true },
 ];
 
 const DEVICES = [
@@ -190,7 +190,7 @@ const makePlan = ({ mode, device, pkg, onlineUrl }) => {
     const english = pkg.lang === 'en' ? '' : ' This version is in English.';
     return {
       steps: [
-        { h: 'Join Team4Tech’s Community of Practice', p: 'It’s free. Pick your region, answer a few questions, and you’ll get an email once you’re approved.', big: ['Join the community', null, TEAM4TECH.join], bigIcon: 'arrow' },
+        { h: 'Join Team4Tech’s Community of Practice', p: 'Free, and open to education-focused NGOs. Pick your region, answer a few questions, and you’ll get an email once you’re approved.', big: ['Join the community', null, TEAM4TECH.join], bigIcon: 'arrow' },
         { h: 'Open the course', p: `Sign in, then go to AI Courses, then AI Literacy for Everyone.${english}`, outline: ['Go to the course', TEAM4TECH.course] },
         { h: 'Start with How to Teach This Course', p: 'Videos to download for each lesson, slides, transcripts, and a short assessment that earns a certificate.' },
       ],
