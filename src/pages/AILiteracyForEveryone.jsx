@@ -14,7 +14,6 @@ import neuropocketImg from '../assets/images/ai-literacy/neuropocket.jpg';
 import aiOrNotImg from '../assets/images/ai-literacy/lesson-1-ai-or-not.jpg';
 import describerDrawerImg from '../assets/images/ai-literacy/lesson-3-describer-drawer.jpg';
 import biasChallengeImg from '../assets/images/ai-literacy/lesson-4-bias-challenge.jpg';
-import team4techLogo from '../assets/images/about/partnerships/team4tech-logo.png';
 
 // The course page. Zip links and sizes come from course/downloads.json, which
 // scripts/build_course.py writes on each release; a package's single files come
@@ -50,13 +49,6 @@ const NEUROPOCKET = {
   online: 'https://neuropocket.com',
 };
 const LICENSE_URL = 'https://creativecommons.org/licenses/by-nc-sa/4.0/';
-// Team4Tech's Community of Practice hosts a guided English version of the course
-// for NGOs, with a teacher section and a certificate. Joining is free: pick a
-// regional hub on the first link, answer a few questions, wait for approval.
-const TEAM4TECH = {
-  join: 'https://community.team4tech.org',
-  course: 'https://community.team4tech.org/spaces/25731775/content',
-};
 
 // Each language as it's shown in the menu, in the order of course/settings.json.
 const LANG_LABELS = {
@@ -94,8 +86,6 @@ const LESSONS = [
 const MODES = [
   { id: 'teach', title: 'I’ll teach it', sub: 'You run the lessons from the slides. One screen for the group and a device per small group is enough.', icon: 'teacher' },
   { id: 'self', title: 'Learners go through it on their own', sub: 'Videos, games and quizzes, at their own pace, on any device.', icon: 'learners' },
-  // A whole row of its own, so neither of the two above is left alone in a row.
-  { id: 'team4tech', title: 'Train your organization with Team4Tech', sub: 'A guided version for NGOs, with a certificate. Free.', icon: 'award', wide: true },
 ];
 
 const DEVICES = [
@@ -112,7 +102,6 @@ const ICONS = {
   globe: <><circle cx="12" cy="12" r="9" /><path d="M3 12h18" /><path d="M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" /></>,
   school: <><path d="M3 21h18" /><path d="M5 21V8l7-4 7 4v13" /><path d="M9 21v-6h6v6" /></>,
   teacher: <><circle cx="12" cy="7" r="3.5" /><path d="M5 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2" /></>,
-  award: <><circle cx="12" cy="9" r="5.5" /><path d="M8.6 13.3 7.5 21l4.5-2.5 4.5 2.5-1.1-7.7" /></>,
   learners: <><circle cx="8" cy="8" r="3" /><circle cx="16" cy="8" r="3" /><path d="M2 20v-1a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v1" /><path d="M14 15h2a4 4 0 0 1 4 4v1" /></>,
   arrow: <><path d="M5 12h14" /><path d="M13 6l6 6-6 6" /></>,
   play: <path d="M8 5v14l11-7z" fill="currentColor" />,
@@ -185,22 +174,6 @@ const makePlan = ({ mode, device, pkg, onlineUrl }) => {
     ['Watch in the online course', onlineUrl],
     ['Download from Google Drive', r.videosFolder && r.videosFolder.url],
   ].filter(([, url]) => url) };
-
-  if (mode === 'team4tech') {
-    const english = pkg.lang === 'en' ? '' : ' This version is in English.';
-    return {
-      steps: [
-        { h: 'Join Team4Tech’s Community of Practice', p: 'It’s free. Pick your region, answer a few questions, and you’ll get an email once you’re approved.', big: ['Join the community', null, TEAM4TECH.join], bigIcon: 'arrow' },
-        { h: 'Open the course', p: `Sign in, then go to AI Courses, then AI Literacy for Everyone.${english}`, outline: ['Go to the course', TEAM4TECH.course] },
-        { h: 'Start with How to Teach This Course', p: 'Videos to download for each lesson, slides, transcripts, and a short assessment that earns a certificate.' },
-      ],
-      note: 'Run by Team4Tech, a nonprofit partner of Learn AI Anywhere.',
-      // Used with Team4Tech's permission. Decorative: the note names them.
-      noteLogo: team4techLogo,
-      // Its steps are one short line each, so they get more room between them.
-      roomy: true,
-    };
-  }
 
   if (mode === 'teach') {
     return {
@@ -382,7 +355,7 @@ const AILiteracyForEveryone = () => {
             <StepHead n={1}>How do you want to use it?</StepHead>
             <div className="alfe-devices alfe-modes">
               {MODES.map((m) => (
-                <button type="button" key={m.id} className={['alfe-device', mode === m.id && 'is-on', m.wide && 'is-wide'].filter(Boolean).join(' ')} aria-pressed={mode === m.id} onClick={() => setMode(m.id)}>
+                <button type="button" key={m.id} className={mode === m.id ? 'alfe-device is-on' : 'alfe-device'} aria-pressed={mode === m.id} onClick={() => setMode(m.id)}>
                   <span className="alfe-device-icon"><Icon name={m.icon} size={24} /></span>
                   <span className="alfe-device-text"><strong>{m.title}</strong><span>{m.sub}</span></span>
                 </button>
@@ -407,7 +380,7 @@ const AILiteracyForEveryone = () => {
           <div className="alfe-card alfe-plan">
             <div className="alfe-plan-text">
               <p className="alfe-eyebrow">Your plan</p>
-              <ol className={plan.roomy ? 'alfe-steps is-roomy' : 'alfe-steps'}>
+              <ol className="alfe-steps">
                 {plan.steps.map((s, i) => (
                   <li key={s.h}>
                     {plan.steps.length > 1 && <span className="alfe-step-small" aria-hidden="true">{i + 1}</span>}
@@ -415,11 +388,7 @@ const AILiteracyForEveryone = () => {
                       <h4>{s.h}</h4>
                       <p>{s.p}</p>
                       {s.big && (
-                        <a href={s.big[2]} className="alfe-btn alfe-btn-primary alfe-start" {...linkProps(s.big[2])}><Icon name={s.bigIcon || (device === 'online' ? 'arrow' : 'download')} size={18} /><span>{s.big[0]}{s.big[1] && <span className="alfe-btn-meta"> · {s.big[1]}</span>}</span></a>
-                      )}
-                      {/* The same size as the big button, in outline: a second step, not the main one. */}
-                      {s.outline && (
-                        <a href={s.outline[1]} className="alfe-btn alfe-btn-outline alfe-start" {...linkProps(s.outline[1])}><Icon name="arrow" size={18} />{s.outline[0]}</a>
+                        <a href={s.big[2]} className="alfe-btn alfe-btn-primary alfe-start" {...linkProps(s.big[2])}><Icon name={device === 'online' ? 'arrow' : 'download'} size={18} /><span>{s.big[0]}{s.big[1] && <span className="alfe-btn-meta"> · {s.big[1]}</span>}</span></a>
                       )}
                       {s.more}
                       {s.buttons && (
@@ -431,12 +400,6 @@ const AILiteracyForEveryone = () => {
                   </li>
                 ))}
               </ol>
-              {plan.note && (
-                <p className="alfe-plan-note">
-                  {plan.noteLogo && <img src={plan.noteLogo} alt="" />}
-                  {plan.note}
-                </p>
-              )}
             </div>
             {plan.pic && (
               <figure className="alfe-plan-pic">
