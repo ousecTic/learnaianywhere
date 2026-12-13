@@ -14,6 +14,7 @@ import learningEqualityLogo from '../assets/images/about/partnerships/learning-e
 import learningPassportLogo from '../assets/images/about/partnerships/learning-passport.jpg';
 import aiLiteracyDayLogo from '../assets/images/about/partnerships/ai-literacy-day-logo.png';
 import oliLogo from '../assets/images/about/partnerships/oli-logo.png';
+import team4techLogo from '../assets/images/about/partnerships/team4tech-logo.png';
 
 // Import gallery images
 import gallery1 from '../assets/images/about/gallery/picture-1.jpg';
@@ -63,6 +64,11 @@ const AboutUs = () => {
       name: 'OLI',
       logo: oliLogo,
       url: 'https://www.offlineinternet.org/'
+    },
+    {
+      name: 'Team4Tech',
+      logo: team4techLogo,
+      url: 'https://team4tech.org/'
     }
   ];
 
