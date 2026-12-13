@@ -191,7 +191,7 @@ const makePlan = ({ mode, device, pkg, onlineUrl }) => {
     return {
       steps: [
         { h: 'Join Team4Tech’s Community of Practice', p: 'Free, and open to education-focused NGOs. Pick your region, answer a few questions, and you’ll get an email once you’re approved.', big: ['Join the community', null, TEAM4TECH.join], bigIcon: 'arrow' },
-        { h: 'Open the course', p: `Sign in, then go to AI Courses, then AI Literacy for Everyone.${english}`, outline: ['Go to the course', TEAM4TECH.course] },
+        { h: 'Open the course', p: `Once you’re approved, sign in and open AI Courses in the navigation menu, then AI Literacy for Everyone.${english}`, outline: ['Go to the course', TEAM4TECH.course] },
         { h: 'Start with How to Teach This Course', p: 'Videos to download for each lesson, slides, transcripts, and a short assessment that earns a certificate.' },
       ],
       note: 'Run by Team4Tech, a nonprofit partner of Learn AI Anywhere.',
